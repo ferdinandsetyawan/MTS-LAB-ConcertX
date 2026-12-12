@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">ConcertX</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_transactions">Transactions</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth: Login -->
+    <string name="login_heading">Sign in</string>
+    <string name="login_subtitle">Enter your account details to receive a 6-digit SMS code.</string>
+    <string name="label_username">Username</string>
+    <string name="hint_username">Enter your username</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="btn_login">Sign In</string>
+    <string name="text_go_to_register">Don\'t have an account? Register</string>
+
+    <!-- Auth: Register -->
+    <string name="register_heading">Create account</string>
+    <string name="register_subtitle">Register with an active phone number for SMS verification.</string>
+    <string name="hint_password_min">Minimum 5 characters</string>
+    <string name="label_email">Email</string>
+    <string name="hint_email">name@domain.com</string>
+    <string name="label_phone">Phone Number</string>
+    <string name="hint_phone">10 to 13 digits</string>
+    <string name="btn_register">Create Account</string>
+    <string name="text_go_to_login">Already have an account? Login</string>
+
+    <!-- Auth: OTP -->
+    <string name="otp_heading">Verify your login</string>
+    <string name="otp_subtitle_format">A 6-digit code was sent by SMS to %1$s. The code expires in 3 minutes.</string>
+    <string name="label_otp_code">OTP Code</string>
+    <string name="hint_otp_code">6-digit code</string>
+    <string name="btn_submit_otp">Verify Code</string>
+    <string name="text_resend_code">Resend Code</string>
+    <string name="text_resend_cooldown">Resend Code (%1$ds)</string>
+    <string name="text_resend_limit_reached">Resend limit reached (3/3)</string>
+
+    <!-- Home -->
+    <string name="home_section_title">Upcoming Concerts</string>
+    <string name="cd_search_concerts">Search concerts</string>
+    <string name="loading_concerts">Loading concerts...</string>
+    <string name="error_load_concerts">Could not load concert data. Check your internet connection and try again.</string>
+    <string name="btn_retry">Try Again</string>
+    <string name="empty_concerts">No concerts available yet.</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">My Transactions</string>
+    <string name="transactions_empty_title">No transactions yet</string>
+    <string name="transactions_empty_desc">Select a concert from the Home tab to purchase your first ticket.</string>
+    <string name="hint_update_qty">Qty</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_delete">Delete</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_section_account">Account Information</string>
+    <string name="btn_logout">Log Out</string>
+
+    <!-- Concert Detail -->
+    <string name="detail_title">Concert Detail</string>
+    <string name="cd_back">Back</string>
+    <string name="detail_about">About the Concert</string>
+    <string name="detail_buy_section">Book Tickets</string>
+    <string name="label_ticket_quantity">Ticket Quantity</string>
+    <string name="hint_ticket_quantity">Enter number of tickets</string>
+    <string name="btn_buy_ticket">Buy Ticket</string>
+    <string name="detail_venue_location">Venue Location</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search by title, artist, or city</string>
+    <string name="search_empty">No concerts found</string>
+</resources>

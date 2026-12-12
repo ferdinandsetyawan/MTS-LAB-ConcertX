@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Lock consistent editorial light theme so system dark mode never breaks surface contrast -->
+    <style name="Base.Theme.ConcertX" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent_stage_red</item>
+        <item name="colorOnPrimary">@color/ink_on_accent</item>
+        <item name="colorSecondary">@color/ink_primary</item>
+        <item name="colorOnSecondary">@color/ink_on_accent</item>
+        <item name="android:colorBackground">@color/paper_bg</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/ink_primary</item>
+        <item name="android:windowBackground">@color/paper_bg</item>
+        <item name="android:statusBarColor">@color/paper_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

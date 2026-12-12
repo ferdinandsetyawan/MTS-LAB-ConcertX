@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.ConcertX" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent_stage_red</item>
+        <item name="colorOnPrimary">@color/ink_on_accent</item>
+        <item name="colorSecondary">@color/ink_primary</item>
+        <item name="colorOnSecondary">@color/ink_on_accent</item>
+        <item name="android:colorBackground">@color/paper_bg</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/ink_primary</item>
+        <item name="android:windowBackground">@color/paper_bg</item>
+        <item name="android:statusBarColor">@color/paper_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.ConcertX" parent="Base.Theme.ConcertX" />
+
+    <style name="ConcertX.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/accent_stage_red_soft</item>
+    </style>
+</resources>
