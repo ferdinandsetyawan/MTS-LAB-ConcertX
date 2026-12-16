@@ -66,7 +66,9 @@ class ConcertXDbHelperTest {
         assertEquals(1, txs.size)
         assertEquals(3, txs[0].quantity)
 
-        // 4. Update transaction quantity
+        // 4. Update transaction quantity & reject exceeding stock
+        assertFalse(dbHelper.updateTransactionQuantity(txs[0].transactionId, 500))
+        assertEquals(197, dbHelper.getConcertById(1)?.stock)
         assertTrue(dbHelper.updateTransactionQuantity(txs[0].transactionId, 5))
         assertEquals(5, dbHelper.getTransactionsByUser(userId)[0].quantity)
         assertEquals(195, dbHelper.getConcertById(1)?.stock)

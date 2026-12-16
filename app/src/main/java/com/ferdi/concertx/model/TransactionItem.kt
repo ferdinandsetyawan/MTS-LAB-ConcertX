@@ -9,5 +9,6 @@ data class TransactionItem(
     val concertVenue: String,
     val concertDate: String,
     val concertImage: String,
-    val concertPrice: Int
+    val concertPrice: Int,
+    val concertStock: Int
 )

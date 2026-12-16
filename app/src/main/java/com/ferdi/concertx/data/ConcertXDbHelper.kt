@@ -330,7 +330,8 @@ class ConcertXDbHelper(context: Context) :
                 c.${ConcertEntry.COLUMN_VENUE},
                 c.${ConcertEntry.COLUMN_DATE},
                 c.${ConcertEntry.COLUMN_IMAGE},
-                c.${ConcertEntry.COLUMN_PRICE}
+                c.${ConcertEntry.COLUMN_PRICE},
+                c.${ConcertEntry.COLUMN_STOCK}
             FROM ${TransactionEntry.TABLE_NAME} t
             INNER JOIN ${ConcertEntry.TABLE_NAME} c
                 ON t.${TransactionEntry.COLUMN_CONCERT_ID} = c.${ConcertEntry.COLUMN_CONCERT_ID}
@@ -351,7 +352,8 @@ class ConcertXDbHelper(context: Context) :
                         concertVenue = it.getString(5),
                         concertDate = it.getString(6),
                         concertImage = it.getString(7),
-                        concertPrice = it.getInt(8)
+                        concertPrice = it.getInt(8),
+                        concertStock = it.getInt(9)
                     )
                 )
             }
@@ -383,6 +385,12 @@ class ConcertXDbHelper(context: Context) :
             }
             if (concertId == -1) return false
 
+            val concert = getConcertByIdInternal(db, concertId) ?: return false
+            val maxAllowed = concert.stock + oldQuantity
+            if (newQuantity > maxAllowed) {
+                return false
+            }
+
             val values = ContentValues().apply {
                 put(TransactionEntry.COLUMN_QUANTITY, newQuantity)
             }
@@ -394,20 +402,16 @@ class ConcertXDbHelper(context: Context) :
             )
             if (rows <= 0) return false
 
-            val concert = getConcertByIdInternal(db, concertId)
-            if (concert != null) {
-                val delta = newQuantity - oldQuantity
-                val adjustedStock = (concert.stock - delta).coerceAtLeast(0)
-                val stockValues = ContentValues().apply {
-                    put(ConcertEntry.COLUMN_STOCK, adjustedStock)
-                }
-                db.update(
-                    ConcertEntry.TABLE_NAME,
-                    stockValues,
-                    "${ConcertEntry.COLUMN_CONCERT_ID} = ?",
-                    arrayOf(concertId.toString())
-                )
+            val adjustedStock = maxAllowed - newQuantity
+            val stockValues = ContentValues().apply {
+                put(ConcertEntry.COLUMN_STOCK, adjustedStock)
             }
+            db.update(
+                ConcertEntry.TABLE_NAME,
+                stockValues,
+                "${ConcertEntry.COLUMN_CONCERT_ID} = ?",
+                arrayOf(concertId.toString())
+            )
 
             db.setTransactionSuccessful()
             return true

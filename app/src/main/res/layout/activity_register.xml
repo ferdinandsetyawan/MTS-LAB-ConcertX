@@ -147,7 +147,6 @@
                 android:hint="@string/hint_phone"
                 android:imeOptions="actionDone"
                 android:inputType="phone"
-                android:maxLength="13"
                 android:maxLines="1"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/ink_primary"

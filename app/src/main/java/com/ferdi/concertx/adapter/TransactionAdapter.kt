@@ -79,6 +79,13 @@ class TransactionAdapter(
                 return@setOnClickListener
             }
 
+            val maxAllowed = item.concertStock + item.quantity
+            if (parsedQty > maxAllowed) {
+                viewHolder.etUpdateQty.error = "Exceeds available stock (max $maxAllowed)"
+                viewHolder.etUpdateQty.requestFocus()
+                return@setOnClickListener
+            }
+
             viewHolder.etUpdateQty.error = null
             onUpdateClick(item, parsedQty)
         }

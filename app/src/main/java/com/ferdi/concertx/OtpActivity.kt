@@ -37,6 +37,7 @@ class OtpActivity : AppCompatActivity() {
 
     private var resendAttempts: Int = 0
     private var isCooldownActive: Boolean = false
+    private var cooldownEndAt: Long = 0L
     private var cooldownTimer: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,6 +61,7 @@ class OtpActivity : AppCompatActivity() {
             currentOtpCode = savedInstanceState.getString(STATE_OTP_CODE, "")
             otpSentAt = savedInstanceState.getLong(STATE_OTP_SENT_AT, System.currentTimeMillis())
             resendAttempts = savedInstanceState.getInt(STATE_RESEND_ATTEMPTS, 0)
+            cooldownEndAt = savedInstanceState.getLong(STATE_COOLDOWN_END_AT, 0L)
         } else {
             currentOtpCode = intent.getStringExtra(EXTRA_OTP_CODE) ?: ""
             otpSentAt = intent.getLongExtra(EXTRA_OTP_SENT_AT, System.currentTimeMillis())
@@ -87,6 +89,8 @@ class OtpActivity : AppCompatActivity() {
         tvResendCode.setOnClickListener {
             handleResendOtp()
         }
+
+        restoreResendUiState()
     }
 
     private fun handleSubmitOtp() {
@@ -177,13 +181,25 @@ class OtpActivity : AppCompatActivity() {
         startResendCooldown()
     }
 
-    private fun startResendCooldown() {
+    private fun restoreResendUiState() {
+        val remainingCooldown = cooldownEndAt - System.currentTimeMillis()
+        if (remainingCooldown > 0L) {
+            startResendCooldown(remainingCooldown)
+        } else if (resendAttempts >= MAX_RESEND_ATTEMPTS) {
+            tvResendCode.isEnabled = false
+            tvResendCode.text = getString(R.string.text_resend_limit_reached)
+            tvResendCode.setTextColor(ContextCompat.getColor(this, R.color.ink_secondary))
+        }
+    }
+
+    private fun startResendCooldown(durationMs: Long = RESEND_COOLDOWN_MS) {
         isCooldownActive = true
+        cooldownEndAt = System.currentTimeMillis() + durationMs
         tvResendCode.isEnabled = false
         tvResendCode.setTextColor(ContextCompat.getColor(this, R.color.ink_secondary))
 
         cooldownTimer?.cancel()
-        cooldownTimer = object : CountDownTimer(RESEND_COOLDOWN_MS, 1000L) {
+        cooldownTimer = object : CountDownTimer(durationMs, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
                 val secondsRemaining = ((millisUntilFinished + 999L) / 1000L).toInt()
                 tvResendCode.text = getString(R.string.text_resend_cooldown, secondsRemaining)
@@ -191,6 +207,7 @@ class OtpActivity : AppCompatActivity() {
 
             override fun onFinish() {
                 isCooldownActive = false
+                cooldownEndAt = 0L
                 if (resendAttempts >= MAX_RESEND_ATTEMPTS) {
                     tvResendCode.isEnabled = false
                     tvResendCode.text = getString(R.string.text_resend_limit_reached)
@@ -209,6 +226,7 @@ class OtpActivity : AppCompatActivity() {
         outState.putString(STATE_OTP_CODE, currentOtpCode)
         outState.putLong(STATE_OTP_SENT_AT, otpSentAt)
         outState.putInt(STATE_RESEND_ATTEMPTS, resendAttempts)
+        outState.putLong(STATE_COOLDOWN_END_AT, cooldownEndAt)
     }
 
     override fun onDestroy() {
@@ -225,6 +243,7 @@ class OtpActivity : AppCompatActivity() {
         private const val STATE_OTP_CODE = "state_otp_code"
         private const val STATE_OTP_SENT_AT = "state_otp_sent_at"
         private const val STATE_RESEND_ATTEMPTS = "state_resend_attempts"
+        private const val STATE_COOLDOWN_END_AT = "state_cooldown_end_at"
 
         private const val OTP_EXPIRY_MS = 3 * 60 * 1000L
         private const val RESEND_COOLDOWN_MS = 30 * 1000L

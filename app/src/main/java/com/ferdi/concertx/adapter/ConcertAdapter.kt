@@ -46,7 +46,7 @@ class ConcertAdapter(
         viewHolder.ivPoster.contentDescription = concert.title
 
         viewHolder.tvTitle.text = concert.title
-        viewHolder.tvVenueCity.text = "${concert.venue}, ${concert.city}"
+        viewHolder.tvVenueCity.text = concert.venue
         viewHolder.tvDate.text = FormatUtils.formatDate(concert.date)
         viewHolder.tvCityTag.text = concert.city
 
